@@ -24,7 +24,7 @@ const PasswordStrengthMeter = ({ password }: PasswordStrengthMeterProps) => {
 
   return (
     <div className="password-strength" style={{ marginTop: '0.5rem' }}>
-      <div style={{ height: 4, background: '#f1f5f9', borderRadius: 4, overflow: 'hidden' }}>
+      <div style={{ height: 4, background: 'var(--t-bg-f1f5f9)', borderRadius: 4, overflow: 'hidden' }}>
         <div
           style={{
             height: '100%',
