@@ -26,7 +26,7 @@ const SalonChairSVG = ({ size = 120, className, style }: SVGProps) => (
     <path
       d="M34 75 C30 55 32 20 60 14 C88 20 90 55 86 75"
       fill="#6366F1"
-      stroke="#4F46E5"
+      stroke="var(--t-text-4f46e5)"
       strokeWidth="2"
     />
     <path
@@ -38,7 +38,7 @@ const SalonChairSVG = ({ size = 120, className, style }: SVGProps) => (
     <rect x="24" y="72" width="12" height="6" rx="3" fill="#A5B4FC" />
     <rect x="84" y="72" width="12" height="6" rx="3" fill="#A5B4FC" />
     {/* Hydraulic cylinder detail */}
-    <rect x="54" y="82" width="12" height="6" rx="2" fill="#6b7280" />
+    <rect x="54" y="82" width="12" height="6" rx="2" fill="var(--t-text-6b7280)" />
   </svg>
 );
 

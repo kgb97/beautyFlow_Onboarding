@@ -61,7 +61,7 @@
   height: 48px;
   border-radius: 50%;
   background: rgba(37, 211, 102, 0.12);
-  color: #25d366;
+  color: var(--t-text-25d366);
   display: flex;
   align-items: center;
   justify-content: center;

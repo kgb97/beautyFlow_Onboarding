@@ -18,15 +18,15 @@
   color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 600;
   margin-bottom: 1.5rem;
 }
-.legal-back:hover { color: var(--primary); }
+.legal-back:hover { color: var(--primary-text); }
 
 .legal-icon {
   width: 56px; height: 56px; border-radius: 50%;
-  background: var(--primary-light); color: var(--primary);
+  background: var(--primary-light); color: var(--primary-text);
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 1.25rem;
 }
-.legal-icon-warn { background: rgba(217, 119, 6, 0.15); color: #B45309; }
+.legal-icon-warn { background: rgba(217, 119, 6, 0.15); color: var(--t-text-b45309); }
 
 .legal-draft-notice { border: 1px solid rgba(217, 119, 6, 0.35); }
 
@@ -43,10 +43,10 @@
   color: var(--text-muted); margin-bottom: 0.75rem;
 }
 .legal-toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; }
-.legal-toc a { color: var(--primary); font-weight: 600; text-decoration: none; font-size: 0.9rem; }
+.legal-toc a { color: var(--primary-text); font-weight: 600; text-decoration: none; font-size: 0.9rem; }
 .legal-toc a:hover { text-decoration: underline; }
 
-.legal-prose section + section { margin-top: 2.25rem; padding-top: 2.25rem; border-top: 1px solid var(--border-color, rgba(0,0,0,0.08)); }
+.legal-prose section + section { margin-top: 2.25rem; padding-top: 2.25rem; border-top: 1px solid var(--border-color, var(--t-border-rgba-0-0-0-0-08)); }
 .legal-prose h2 { font-size: 1.15rem; color: var(--text-main); margin-bottom: 1rem; scroll-margin-top: 1rem; }
 .legal-prose h3 { font-size: 0.95rem; color: var(--text-main); margin: 1.5rem 0 0.5rem; scroll-margin-top: 1rem; }
 .legal-prose h3:first-of-type { margin-top: 0; }
@@ -57,5 +57,5 @@
 
 .legal-contact { list-style: none; padding: 0; margin: 0; }
 .legal-contact li { font-size: 0.95rem; color: var(--text-main); margin-bottom: 0.4rem; }
-.legal-contact a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.legal-contact a { color: var(--primary-text); font-weight: 600; text-decoration: none; }
 .legal-contact a:hover { text-decoration: underline; }

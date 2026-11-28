@@ -21,7 +21,7 @@
   left: 30%;
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(255,255,255,0) 70%); /* Indigo */
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, var(--t-bg-rgba-255-255-255-0) 70%); /* Indigo */
 }
 
 .conf-shape-2 {
@@ -29,7 +29,7 @@
   right: 10%;
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, rgba(255, 75, 114, 0.15) 0%, rgba(255,255,255,0) 70%); /* Coral */
+  background: radial-gradient(circle, rgba(255, 75, 114, 0.15) 0%, var(--t-bg-rgba-255-255-255-0) 70%); /* Coral */
 }
 
 .confirmation-card {
@@ -72,7 +72,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #16A34A; /* Exito */
+  color: var(--t-text-16a34a); /* Exito */
   box-shadow: 0 0 30px rgba(22, 163, 74, 0.25);
   position: relative;
   z-index: 1;
@@ -235,7 +235,7 @@
 }
 
 .btn-tertiary:hover {
-  color: var(--primary);
+  color: var(--primary-text);
   text-decoration: underline;
 }
 

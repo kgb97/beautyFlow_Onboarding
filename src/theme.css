@@ -1,0 +1,72 @@
+/* Tema oscuro. Las variables --t-* reemplazan colores fijos: el valor claro es el original. */
+:root {
+  --primary-text: var(--primary);
+  --t-bg-d1fae5: #d1fae5;
+  --t-bg-e5e7eb: #e5e7eb;
+  --t-bg-efeae2: #efeae2;
+  --t-bg-f0fdf4: #f0fdf4;
+  --t-bg-f1f5f9: #f1f5f9;
+  --t-bg-fff: #fff;
+  --t-bg-rgba-248-250-252-0-9: rgba(248, 250, 252, 0.9);
+  --t-bg-rgba-255-255-255-0: rgba(255,255,255,0);
+  --t-bg-rgba-255-255-255-0-25: rgba(255,255,255,0.25);
+  --t-bg-rgba-255-255-255-0-3: rgba(255,255,255,0.3);
+  --t-bg-rgba-255-255-255-0-96: rgba(255, 255, 255, 0.96);
+  --t-border-rgba-0-0-0-0-08: rgba(0,0,0,0.08);
+  --t-text-047857: #047857;
+  --t-text-111b21: #111b21;
+  --t-text-15803d: #15803D;
+  --t-text-16a34a: #16A34A;
+  --t-text-25d366: #25d366;
+  --t-text-475569: #475569;
+  --t-text-4f46e5: #4F46E5;
+  --t-text-54656f: #54656f;
+  --t-text-667781: #667781;
+  --t-text-6b7280: #6b7280;
+  --t-text-b45309: #B45309;
+}
+
+/* Solo en pantalla: lo impreso sale siempre claro. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-color: #0b1220;
+    --bg-surface: #131c2e;
+    --text-main: #e7ecf5;
+    --text-muted: #9aa8bd;
+    --border-color: #26334a;
+    --primary-light: #1f2750;
+    --glass-bg: rgba(19, 28, 46, 0.92);
+    --glass-border: rgba(255, 255, 255, 0.07);
+    --danger-text: #fb7185;
+    --success-text: #4ade80;
+    --warning-text: #fbbf24;
+    --primary-text: #a5b4fc;
+    --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    --t-bg-d1fae5: #1d4731;
+    --t-bg-e5e7eb: #212d44;
+    --t-bg-efeae2: #212d43;
+    --t-bg-f0fdf4: #1b2436;
+    --t-bg-f1f5f9: #1b2538;
+    --t-bg-fff: #171f2e;
+    --t-bg-rgba-248-250-252-0-9: rgba(25, 34, 51, 0.9);
+    --t-bg-rgba-255-255-255-0: rgba(23, 31, 46, 0);
+    --t-bg-rgba-255-255-255-0-25: rgba(23, 31, 46, 0.25);
+    --t-bg-rgba-255-255-255-0-3: rgba(23, 31, 46, 0.3);
+    --t-bg-rgba-255-255-255-0-96: rgba(23, 31, 46, 0.96);
+    --t-border-rgba-0-0-0-0-08: rgba(255, 255, 255, 0.08);
+    --t-text-047857: #84f5d5;
+    --t-text-111b21: #dee8ee;
+    --t-text-15803d: #8decb1;
+    --t-text-16a34a: #8aefaf;
+    --t-text-25d366: #8eebb1;
+    --t-text-475569: #b0baca;
+    --t-text-4f46e5: #908bef;
+    --t-text-54656f: #b4bfc6;
+    --t-text-667781: #b5bfc4;
+    --t-text-6b7280: #b7bbc3;
+    --t-text-b45309: #f5b584;
+  }
+  :root[data-theme="dark"] .bg-white { background-color: var(--bg-surface); color: var(--text-main); }
+}
