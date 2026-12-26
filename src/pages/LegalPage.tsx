@@ -1,22 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, FileText, AlertTriangle } from 'lucide-react';
+import { ChevronLeft, FileText } from 'lucide-react';
 import { PlatformSettingsService, type PlatformSettingsDto } from '../services/platformSettingsService';
-import { TERMS_VERSION } from '../constants/legal';
+import { EXISTING_ACCOUNTS_FROM, LEGAL_COUNTRY, LEGAL_OWNER, SUPPORT_EMAIL, TERMS_VERSION } from '../constants/legal';
 import './LegalPage.css';
 
-// Borrador de Términos y Condiciones / Política de Privacidad, versión TERMS_VERSION
-// (ver src/constants/legal.ts). El checkbox de aceptación del registro guarda este
-// mismo identificador en Company.TermsAcceptedVersion -- para saber exactamente qué
-// texto aceptó un dueño en el pasado, se busca en el historial de git de este
-// archivo la versión vigente en esa fecha.
-//
-// OJO: este texto lo redactó un asistente de IA como borrador de trabajo. NO
-// sustituye revisión de un abogado. iziSalon todavía no está constituida como
-// entidad legal formal -- mientras eso no cambie, la responsabilidad recae
-// directamente sobre la persona titular del negocio, sin importar qué tan bien
-// redactado esté este documento.
-const TITULAR_PLACEHOLDER = '[NOMBRE COMPLETO O RAZÓN SOCIAL DEL TITULAR — completar antes de publicar]';
+// Términos y Condiciones / Política de Privacidad, versión TERMS_VERSION (ver
+// src/constants/legal.ts). El checkbox de aceptación del registro guarda ese mismo
+// identificador en Company.TermsAcceptedVersion -- para saber exactamente qué texto
+// aceptó un dueño en el pasado, se busca en el historial de git de este archivo la
+// versión vigente en esa fecha.
 
 const TOC = [
   { id: 'terminos', label: 'Términos y Condiciones' },
@@ -31,23 +24,28 @@ const LegalPage = () => {
     PlatformSettingsService.getSettings().then(setSettings).catch(() => {});
   }, []);
 
+  // El correo se ve desde el primer momento, aunque los ajustes tarden o no carguen.
+  const supportEmail = settings?.supportEmail || SUPPORT_EMAIL;
+
   return (
     <div className="legal-page">
       <div className="legal-shell">
         <Link to="/registro" className="legal-back"><ChevronLeft size={16} /> Volver al registro</Link>
 
-        <div className="legal-card glass-panel legal-draft-notice">
-          <div className="legal-icon legal-icon-warn"><AlertTriangle size={22} /></div>
-          <h1>Borrador en revisión — no es la versión legal final</h1>
+        <div className="legal-card glass-panel">
+          <div className="legal-icon"><FileText size={22} /></div>
+          <h1>Términos y Política de Privacidad</h1>
           <p>
-            Este documento es un <strong>borrador de trabajo</strong> preparado para que iziSalon
-            pueda operar con reglas claras mientras se completa la revisión legal formal. Todavía
-            no fue revisado ni aprobado por un abogado, y iziSalon <strong>aún no está constituida
-            como una entidad legal formal</strong> (sociedad, empresa registrada, etc.). Mientras
-            eso no cambie, quien opera el servicio lo hace a título personal, con la
-            responsabilidad que eso implica — ninguna cláusula de este texto cambia esa realidad.
+            Estas son las reglas para usar iziSalon y la forma en que tratamos los datos.
+            iziSalon lo opera <strong>{LEGAL_OWNER}</strong>, a título personal, desde{' '}
+            {LEGAL_COUNTRY}. Hoy no es una sociedad ni una empresa constituida: quien responde por
+            el Servicio es esa persona.
           </p>
-          <p className="legal-meta">Versión: <strong>{TERMS_VERSION}</strong> · Titular: {TITULAR_PLACEHOLDER}</p>
+          <p className="legal-meta">Versión: <strong>{TERMS_VERSION}</strong> · Titular: {LEGAL_OWNER}, {LEGAL_COUNTRY}</p>
+          <p className="legal-meta">
+            Esta versión rige para las cuentas nuevas desde su publicación. A los salones que ya
+            tenían cuenta ese día les aplica desde el {EXISTING_ACCOUNTS_FROM}.
+          </p>
         </div>
 
         <nav className="legal-toc glass-panel">
@@ -66,18 +64,19 @@ const LegalPage = () => {
             <h3>1.1 Quiénes somos y a quién aplica</h3>
             <p>
               iziSalon es un software de gestión para salones de belleza y negocios similares
-              ("el Servicio"), operado por {TITULAR_PLACEHOLDER} ("nosotros", "iziSalon"). Estos
-              Términos aplican a toda persona o negocio que registra una cuenta ("el Salón", "vos")
+              ("el Servicio"), operado por {LEGAL_OWNER}, a título personal, desde {LEGAL_COUNTRY}
+              ("nosotros", "iziSalon"). Estos Términos aplican a toda persona o negocio que registra una cuenta ("el Salón", "vos")
               y a su personal autorizado. No aplican a los clientes finales del Salón, que
-              interactúan solo con el módulo público de reservas sin crear cuenta.
+              interactúan con el módulo público de reservas y, si el Salón usa iziPuntos, con su
+              tarjeta de puntos, sin crear una cuenta en iziSalon.
             </p>
 
             <h3>1.2 Objeto del Servicio</h3>
             <p>
               iziSalon ofrece herramientas para administrar sucursales, personal, servicios,
-              agenda de citas, clientes, inventario, facturación interna y comunicación
-              automática con clientes finales (email y WhatsApp, cuando el Salón los tiene
-              activos). El Servicio se ofrece "tal cual" ("as is"), en evolución continua —
+              agenda de citas, clientes, inventario, facturación interna, comunicación
+              automática con clientes finales (email y WhatsApp) y un programa de puntos
+              (iziPuntos), estos últimos cuando el Salón los tiene activos. El Servicio se ofrece "tal cual" ("as is"), en evolución continua —
               podemos agregar, modificar o retirar funciones, avisando con antelación razonable
               los cambios que afecten funciones que ya estés usando activamente.
             </p>
@@ -87,7 +86,7 @@ const LegalPage = () => {
               Sos responsable de mantener la confidencialidad de tus credenciales de acceso y de
               toda actividad que ocurra bajo tu cuenta. Debés darnos información veraz al
               registrarte y mantenerla actualizada. Si detectás un uso no autorizado de tu cuenta,
-              avisanos de inmediato a {settings?.supportEmail || '[correo de soporte]'}.
+              avisanos de inmediato a {supportEmail}.
             </p>
             <p>
               El Salón es responsable de las acciones de todo el personal al que le da acceso a
@@ -97,10 +96,12 @@ const LegalPage = () => {
 
             <h3>1.4 Planes, precios y facturación</h3>
             <p>
-              El Servicio se ofrece por planes de suscripción mensual, con límites de uso
-              (sucursales, personal, servicios, clientes, citas) según el plan contratado. Algunos
-              planes incluyen un período de prueba gratuito ("trial"); pasado ese período sin un
-              plan pago activo, la cuenta entra en modo de solo lectura hasta regularizar el pago.
+              El Servicio se ofrece por planes de suscripción mensual, o anual cuando el plan lo
+              ofrece. Cada plan tiene sus propios límites de uso (por ejemplo, sucursales,
+              empleados o servicios activos); los precios y límites vigentes se muestran en
+              nuestra página de precios. El plan de prueba es gratuito durante los días que se
+              indican al registrarte; pasado ese período sin un plan pago activo, la cuenta entra
+              en modo de solo lectura hasta regularizar el pago.
             </p>
             <p>
               El cobro es manual: no operamos una pasarela de pago automática. Confirmamos el pago
@@ -110,21 +111,26 @@ const LegalPage = () => {
             </p>
             <p>
               Las notificaciones automáticas por correo electrónico y WhatsApp hacia tus clientes
-              finales son <strong>add-ons opcionales</strong>, facturados aparte del plan base,
-              salvo cuando el plan que contrataste ya los incluye. Se
-              activan y desactivan a tu solicitud; mientras estén desactivados, no se envía ninguna
-              notificación automática ni se cobra por ellos. Si activás un add-on a mitad de un
-              ciclo de facturación ya en curso, se aplica un cargo retroactivo por el precio
-              mensual completo del add-on para ese ciclo (sin prorrateo por días). Si lo
-              desactivás, no hay reembolso de lo ya cobrado — simplemente no se vuelve a incluir en
-              el ciclo siguiente.
+              finales y el programa de puntos iziPuntos son{' '}
+              <strong>complementos opcionales</strong>, facturados aparte del plan base, salvo
+              cuando tu plan ya los incluye. El plan de prueba puede incluir complementos; al pasar
+              a un plan pago te corresponden los que ese plan incluya y los que contrates aparte.
+              Fuera de los que trae tu plan, se activan y desactivan a tu solicitud; mientras un
+              complemento esté desactivado, no funciona ni se cobra.
+            </p>
+            <p>
+              Si contratás un complemento a mitad de un ciclo de facturación ya en curso, se aplica
+              un cargo por el precio mensual completo de cada mes que quede del ciclo, con un mínimo
+              de un mes y sin prorrateo por días. Si lo desactivás, no hay reembolso de lo ya
+              cobrado: simplemente no se vuelve a incluir en el ciclo siguiente.
             </p>
 
             <h3>1.5 Suspensión y terminación de cuenta</h3>
             <p>
               Podemos poner tu cuenta en modo de solo lectura automáticamente si el período de
               prueba vence sin plan pago, o si un ciclo de pago vence sin confirmación. Podemos
-              inactivar una cuenta manualmente ante uso indebido, fraude, o incumplimiento de estos
+              inactivar una cuenta manualmente, lo que impide iniciar sesión, si la falta de pago
+              continúa después de avisarte, o ante uso indebido, fraude o incumplimiento de estos
               Términos, avisándote el motivo. Podés cancelar tu cuenta en cualquier momento
               escribiéndonos; los datos ya generados se conservan según lo descrito en la Política
               de Privacidad.
@@ -165,8 +171,7 @@ const LegalPage = () => {
 
             <h3>1.10 Ley aplicable</h3>
             <p>
-              Estos Términos se rigen por las leyes de [PAÍS — completar según domicilio legal del
-              titular una vez constituida la entidad]. Cualquier disputa se someterá a los
+              Estos Términos se rigen por las leyes de {LEGAL_COUNTRY}. Cualquier disputa se someterá a los
               tribunales competentes de esa jurisdicción, salvo que la ley aplicable disponga otra
               cosa.
             </p>
@@ -178,11 +183,13 @@ const LegalPage = () => {
             <h3>2.1 Qué datos recolectamos</h3>
             <p>
               <strong>Del dueño del Salón y su personal:</strong> nombre, correo, teléfono,
-              contraseña (guardada cifrada), y datos del negocio (nombre comercial, dirección,
-              identificación fiscal). <strong>De los clientes finales del Salón:</strong> nombre,
-              teléfono, y los datos que el propio Salón decida registrar sobre ellos (historial de
-              citas, notas, y — si el Salón lo activa — fichas técnicas de tratamientos; ver
-              sección 3).
+              contraseña (guardada cifrada), datos del negocio (nombre comercial, dirección,
+              identificación fiscal) y los comprobantes de pago que nos envíes. <strong>De los clientes finales del Salón:</strong> nombre,
+              teléfono, y los datos que el propio Salón decida registrar sobre ellos (por ejemplo,
+              correo, cédula, fecha de nacimiento, dirección, historial de citas y compras, saldos,
+              notas y fichas técnicas de tratamientos; ver sección 3).{' '}
+              <strong>De quien nos escribe desde esta página:</strong> el nombre y el teléfono que
+              nos deja para contactarle.
             </p>
 
             <h3>2.2 Quién es responsable de qué dato</h3>
@@ -206,8 +213,10 @@ const LegalPage = () => {
             <h3>2.4 Con quién compartimos datos</h3>
             <p>
               Con proveedores de infraestructura que hacen posible el Servicio: hosting de base de
-              datos y del backend, y — cuando el Salón tiene esos add-ons activos — proveedores de
-              envío de correo y de mensajería WhatsApp. Estos proveedores solo acceden a los datos
+              datos, del backend y de archivos, y, cuando el Salón tiene esos complementos activos,
+              proveedores de envío de correo y de mensajería WhatsApp. Si el Salón usa iziPuntos, el
+              nombre, el teléfono y los puntos de cada cliente inscrito se guardan también en ese
+              programa, que usa Google Wallet para la tarjeta digital. Estos proveedores solo acceden a los datos
               necesarios para prestar su servicio técnico y están obligados a protegerlos.
             </p>
 
@@ -215,7 +224,7 @@ const LegalPage = () => {
             <p>
               Conservamos los datos mientras la cuenta esté activa. Si cancelás tu cuenta, podés
               pedirnos la eliminación de tus datos y los de tus clientes escribiendo a{' '}
-              {settings?.supportEmail || '[correo de soporte]'}; conservaremos únicamente lo que
+              {supportEmail}; conservaremos únicamente lo que
               la ley nos obligue a retener (por ejemplo, registros de facturación).
             </p>
 
@@ -284,8 +293,9 @@ const LegalPage = () => {
               </li>
               <li>
                 Estos datos se protegen con las mismas medidas de seguridad descritas en la sección
-                2.7. El Salón puede eliminar la ficha técnica de un cliente en cualquier momento
-                desde el panel.
+                2.7. Para conservar el historial, las fichas guardadas no se editan ni se borran desde el
+                panel. Si un cliente pide eliminar la suya, el Salón puede solicitárnoslo a{' '}
+                {supportEmail}.
               </li>
             </ul>
           </section>
@@ -296,7 +306,7 @@ const LegalPage = () => {
             ¿Dudas sobre este documento o sobre cómo manejamos tus datos?
           </p>
           <ul className="legal-contact">
-            {settings?.supportEmail && <li>Email: <a href={`mailto:${settings.supportEmail}`}>{settings.supportEmail}</a></li>}
+            <li>Email: <a href={`mailto:${supportEmail}`}>{supportEmail}</a></li>
             {settings?.supportPhone && <li>Teléfono: {settings.supportPhone}</li>}
           </ul>
         </div>

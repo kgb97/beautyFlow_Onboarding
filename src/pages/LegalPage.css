@@ -26,9 +26,6 @@
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 1.25rem;
 }
-.legal-icon-warn { background: rgba(217, 119, 6, 0.15); color: var(--t-text-b45309); }
-
-.legal-draft-notice { border: 1px solid rgba(217, 119, 6, 0.35); }
 
 .legal-card h1 { font-size: 1.3rem; margin-bottom: 1rem; color: var(--text-main); }
 .legal-card p { color: var(--text-muted); line-height: 1.65; margin-bottom: 1rem; }
