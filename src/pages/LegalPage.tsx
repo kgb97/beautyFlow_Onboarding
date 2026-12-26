@@ -64,7 +64,7 @@ const LegalPage = () => {
             <h3>1.1 Quiénes somos y a quién aplica</h3>
             <p>
               iziSalon es un software de gestión para salones de belleza y negocios similares
-              ("el Servicio"), operado por {LEGAL_OWNER}, a título personal, desde {LEGAL_COUNTRY}
+              ("el Servicio"), operado por {LEGAL_OWNER}, a título personal, desde {LEGAL_COUNTRY}{' '}
               ("nosotros", "iziSalon"). Estos Términos aplican a toda persona o negocio que registra una cuenta ("el Salón", "vos")
               y a su personal autorizado. No aplican a los clientes finales del Salón, que
               interactúan con el módulo público de reservas y, si el Salón usa iziPuntos, con su
