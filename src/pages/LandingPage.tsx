@@ -8,6 +8,7 @@ import TestimonialsSection from '../components/TestimonialsSection';
 import PlansSection from '../components/PlansSection';
 import WhatsAppCta from '../components/WhatsAppCta';
 import { PlatformSettingsService, bankNames, type PlatformSettingsDto } from '../services/platformSettingsService';
+import { PlansService, trialDays, whatsAppByPlan, type PublicPlanDto } from '../services/plansService';
 import './LandingPage.css';
 
 const PORTAL_LOGIN_URL = `${import.meta.env.VITE_PORTAL_ADMIN_URL || 'http://localhost:5173'}/login`;
@@ -56,9 +57,11 @@ const LandingPage = () => {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [settings, setSettings] = useState<PlatformSettingsDto | null>(null);
+  const [plans, setPlans] = useState<PublicPlanDto[]>([]);
 
   useEffect(() => {
     PlatformSettingsService.getSettings().then(setSettings).catch(() => {});
+    PlansService.getPlans().then(setPlans).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -82,15 +85,21 @@ const LandingPage = () => {
 
   const supportEmail = settings?.supportEmail;
   const waPrice = settings?.whatsAppAddonPriceMonthly;
+  const days = trialDays(plans);
+  const wa = whatsAppByPlan(plans);
+  const waAnswer = [
+    wa.included && `Sí, en ${wa.included}.`,
+    wa.extra && `En ${wa.extra} se suma${waPrice ? ` por $${waPrice} al mes` : ' aparte'}.`,
+  ].filter(Boolean).join(' ') || 'Depende del plan que elijas.';
   const banks = bankNames(settings);
 
   const FAQ = [
     {
       q: '¿Necesito tarjeta para probar?',
-      a: 'No. Te registrás y usás iziSalon 15 días con todo el plan Premium, sin dar ningún dato de pago.',
+      a: `No. Te registrás y usás iziSalon ${days} días con todo el plan Premium, sin dar ningún dato de pago.`,
     },
     {
-      q: '¿Qué pasa cuando terminan los 15 días?',
+      q: `¿Qué pasa cuando terminan los ${days} días?`,
       a: 'No se te cobra nada automáticamente. Para seguir agendando elegís un plan y pagás el mes.',
     },
     {
@@ -101,7 +110,7 @@ const LandingPage = () => {
     },
     {
       q: '¿El WhatsApp está incluido?',
-      a: `Es un complemento opcional${waPrice ? ` de $${waPrice} al mes` : ''} que se suma a cualquier plan. Vinculás el WhatsApp de tu salón escaneando un código QR y los mensajes salen desde tu número.`,
+      a: `${waAnswer} Vinculás el WhatsApp de tu salón escaneando un código QR y los mensajes salen desde tu número.`,
     },
     {
       q: '¿Mis clientas tienen que descargar algo?',
@@ -153,7 +162,7 @@ const LandingPage = () => {
             </p>
             <div className="hero-actions">
               <Link to="/registro" className="btn btn-primary btn-lg">
-                Probar 15 días gratis <ArrowRight size={20} className="btn-arrow" />
+                Probar {days} días gratis <ArrowRight size={20} className="btn-arrow" />
               </Link>
               <a href="#planes" className="btn btn-ghost btn-lg">Ver precios</a>
             </div>
@@ -266,7 +275,7 @@ const LandingPage = () => {
         <section className="cta-final section">
           <div className="container">
             <div className="cta-card text-center">
-              <h2>Probá iziSalon 15 días gratis</h2>
+              <h2>Probá iziSalon {days} días gratis</h2>
               <p>Cargá tu salón hoy y compartí tu enlace de reservas con tus clientas.</p>
               <Link to="/registro" className="btn btn-primary btn-lg">
                 Crear mi cuenta gratis <ArrowRight size={20} className="btn-arrow" />

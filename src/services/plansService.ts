@@ -28,12 +28,38 @@ export interface PublicPlanDto {
 
 export const ADDON_LABELS: Record<string, string> = { email: 'Avisos por email', whatsapp: 'Avisos por WhatsApp', izipuntos: 'Programa de puntos iziPuntos' };
 
+// Las tarjetas, los textos de la landing y el registro leen los mismos planes: una sola
+// request por carga de página. Si falla, se descarta para reintentar.
+let cached: Promise<PublicPlanDto[]> | null = null;
+
 export const PlansService = {
-  getPlans: async (): Promise<PublicPlanDto[]> => {
-    const response = await apiClient.get<PublicPlanDto[]>('/api/public/plans');
-    return response.data;
+  getPlans: (): Promise<PublicPlanDto[]> => {
+    cached ??= apiClient.get<PublicPlanDto[]>('/api/public/plans')
+      .then(r => r.data)
+      .catch(err => { cached = null; throw err; });
+    return cached;
   },
 };
+
+// Solo mientras cargan los planes (o si fallan). La duración real se edita en SuperAdmin.
+// index.html repite este número en las etiquetas para Google y redes: cambiar los dos juntos.
+const DEFAULT_TRIAL_DAYS = 30;
+
+export const trialDays = (plans: PublicPlanDto[]): number =>
+  plans.find(p => p.isTrial)?.trialDurationDays ?? DEFAULT_TRIAL_DAYS;
+
+const joinNames = (names: string[]) => names.join(', ').replace(/, ([^,]*)$/, ' y $1');
+
+// Qué planes pagos traen WhatsApp y en cuáles se paga aparte, según lo marcado en cada plan,
+// para que la nota de precios y las preguntas nunca contradigan las tarjetas.
+export function whatsAppByPlan(plans: PublicPlanDto[]): { included: string; extra: string } {
+  const paid = plans.filter(p => !p.isTrial);
+  const has = (p: PublicPlanDto) => p.includedAddons.includes('whatsapp');
+  return {
+    included: joinNames(paid.filter(has).map(p => p.name)),
+    extra: joinNames(paid.filter(p => !has(p)).map(p => p.name)),
+  };
+}
 
 export const offersAnnual = (plan: PublicPlanDto) => plan.priceAnnual != null && !plan.isTrial;
 

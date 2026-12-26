@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { PlansService, effectiveCycle, offersAnnual, type BillingCycle, type PublicPlanDto } from '../services/plansService';
+import { PlansService, effectiveCycle, offersAnnual, trialDays, whatsAppByPlan, type BillingCycle, type PublicPlanDto } from '../services/plansService';
 import { bankNames, type PlatformSettingsDto } from '../services/platformSettingsService';
 import PlanCard from './PlanCard';
 import BillingToggle from './BillingToggle';
@@ -27,13 +27,14 @@ const PlansSection = ({ settings }: Props) => {
   const bestSavings = Math.max(0, ...annualPlans.map(p => p.annualSavingsPercent ?? 0));
   const banks = bankNames(settings);
   const waPrice = settings?.whatsAppAddonPriceMonthly;
+  const wa = whatsAppByPlan(plans);
 
   return (
     <section className="plans-section section" id="planes">
       <div className="container">
         <div className="section-header text-center">
           <h2>Precios claros, sin sorpresas</h2>
-          <p>Probá 15 días gratis. Después elegís el plan que te quede y lo cambiás cuando quieras.</p>
+          <p>Probá {trialDays(plans)} días gratis. Después elegís el plan que te quede y lo cambiás cuando quieras.</p>
           {annualPlans.length > 0 && (
             <div className="plans-toggle-wrap">
               <BillingToggle value={cycle} onChange={setCycle} savingsPercent={bestSavings || null} />
@@ -78,8 +79,10 @@ const PlansSection = ({ settings }: Props) => {
               <li>Precios en dólares (USD), sin contrato. Cancelás cuando quieras.</li>
               {banks.length > 0 && <li>Pagás por transferencia a {banks.join(' o ')}.</li>}
               <li>
-                Confirmaciones y recordatorios por WhatsApp: complemento opcional
-                {waPrice ? <> de <strong>${waPrice}/mes</strong></> : null} para cualquier plan.
+                Confirmaciones y recordatorios por WhatsApp:{' '}
+                {wa.included && <>incluidos en {wa.included}</>}
+                {wa.included && wa.extra && '; '}
+                {wa.extra && <>en {wa.extra} se suman{waPrice ? <> por <strong>${waPrice}/mes</strong></> : ' aparte'}</>}.
               </li>
             </ul>
           </>
