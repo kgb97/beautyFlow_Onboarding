@@ -110,7 +110,8 @@ const LegalPage = () => {
             </p>
             <p>
               Las notificaciones automáticas por correo electrónico y WhatsApp hacia tus clientes
-              finales son <strong>add-ons opcionales</strong>, facturados aparte del plan base. Se
+              finales son <strong>add-ons opcionales</strong>, facturados aparte del plan base,
+              salvo cuando el plan que contrataste ya los incluye. Se
               activan y desactivan a tu solicitud; mientras estén desactivados, no se envía ninguna
               notificación automática ni se cobra por ellos. Si activás un add-on a mitad de un
               ciclo de facturación ya en curso, se aplica un cargo retroactivo por el precio

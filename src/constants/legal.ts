@@ -4,4 +4,4 @@
 // Company.TermsAcceptedVersion como evidencia de qué texto exacto aceptó el
 // dueño -- el historial de git de LegalPage.tsx reconstruye ese texto por fecha.
 // Cambiar este valor cada vez que cambie el contenido legal publicado.
-export const TERMS_VERSION = '2026-09-11';
+export const TERMS_VERSION = '2026-12-26';
